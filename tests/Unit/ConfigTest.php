@@ -85,6 +85,13 @@ class ConfigTest extends TestCase
         $this->assertFalse($config->isDebug());
     }
 
+    public function testIsDevelopmentOnlyForDevelopmentEnv(): void
+    {
+        $this->assertTrue((new Config(['app' => ['env' => 'development']]))->isDevelopment());
+        $this->assertFalse((new Config(['app' => ['env' => 'production']]))->isDevelopment());
+        $this->assertFalse((new Config([]))->isDevelopment());
+    }
+
     public function testBaseUrlAlwaysHasTrailingSlash(): void
     {
         $this->assertSame('/', (new Config(['app' => ['base_url' => '/']]))->baseUrl());

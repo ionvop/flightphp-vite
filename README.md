@@ -8,7 +8,7 @@ This repository keeps the skeleton’s application layout and adds a modern fron
 - **Tailwind CSS** and **daisyUI** for the starter UI
 - **Twig** as the main template engine, with Vite-built assets injected through a Twig helper
 
-The original skeleton remains available at `ref/flightphp-skeleton/` for comparison. It is built so **you can write every line yourself**, following one clear application pattern, and so **AI coding tools succeed** when you choose to use them. Same codebase either way.
+It is built so **you can write every line yourself**, following one clear application pattern, and so **AI coding tools succeed** when you choose to use them. Same codebase either way.
 
 ---
 

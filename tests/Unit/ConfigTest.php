@@ -93,4 +93,31 @@ class ConfigTest extends TestCase
         $this->assertSame('/myapp/', (new Config(['app' => ['base_url' => '/myapp/']]))->baseUrl());
         $this->assertSame('/', (new Config([]))->baseUrl());
     }
+
+    public function testViteDevServerUsesConfiguredHostAndPort(): void
+    {
+        $config = new Config(['vite' => ['host' => '127.0.0.1', 'port' => 5174]]);
+
+        $this->assertSame('127.0.0.1', $config->viteHost());
+        $this->assertSame(5174, $config->vitePort());
+        $this->assertSame('http://127.0.0.1:5174', $config->viteDevServerUrl());
+    }
+
+    public function testViteDevServerFallsBackWhenConfigMissingOrInvalid(): void
+    {
+        $empty = new Config([]);
+        $this->assertSame('localhost', $empty->viteHost());
+        $this->assertSame(5173, $empty->vitePort());
+        $this->assertSame('http://localhost:5173', $empty->viteDevServerUrl());
+
+        $invalid = new Config(['vite' => ['host' => '   ', 'port' => 'not-a-port']]);
+        $this->assertSame('localhost', $invalid->viteHost());
+        $this->assertSame(5173, $invalid->vitePort());
+
+        $stringPort = new Config(['vite' => ['port' => '5175']]);
+        $this->assertSame(5175, $stringPort->vitePort());
+
+        $outOfRange = new Config(['vite' => ['port' => 70000]]);
+        $this->assertSame(5173, $outOfRange->vitePort());
+    }
 }

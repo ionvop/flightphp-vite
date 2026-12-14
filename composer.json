@@ -58,7 +58,17 @@
     "scripts": {
         "setup": [
             "@composer install",
-            "@post-create-project-cmd"
+            "@post-create-project-cmd",
+            "@php runway migrate",
+            "npm install",
+            "npm run build"
+        ],
+        "deploy": [
+            "@composer install --no-dev --optimize-autoloader",
+            "@post-create-project-cmd",
+            "@php runway migrate",
+            "npm install",
+            "npm run build"
         ],
         "start": "@php -S localhost:8000 -t public",
         "test": "phpunit",

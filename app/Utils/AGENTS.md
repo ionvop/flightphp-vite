@@ -8,7 +8,7 @@ Read root [AGENTS.md](../../AGENTS.md) first. Security: [SECURITY.md](../../SECU
 
 | Class | Role |
 |-------|------|
-| `Config` | Immutable-ish bag: `get('a.b')`, `all()`, `isDebug()`, `env()`, `baseUrl()`, `mergeEnv()` |
+| `Config` | Immutable-ish bag: `get('a.b')`, `all()`, `isDebug()`, `env()`, `baseUrl()`, Vite helpers, `mergeEnv()` |
 | `Env` | Minimal `.env` loader → `putenv` / `$_ENV` (bootstrap only) |
 | `DatabaseFactory` | Build `SimplePdo` from Config (web + CLI) |
 

@@ -41,4 +41,8 @@ return [
         'index_root' => 'public/index.php',
         'app_root' => 'app/',
     ],
+    'vite' => [
+        'host' => 'localhost',
+        'port' => 5173
+    ]
 ];

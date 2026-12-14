@@ -93,10 +93,10 @@ $app->map('render', function (string $template, array $data = []) use ($app, $tw
     $app->response()->write($twig->render($template, $data));
 });
 
-$twig->addFunction(new TwigFunction('vite', function (string $entry) use ($nonce) {
-    $devServer = 'http://localhost:5173';
+$twig->addFunction(new TwigFunction('vite', function (string $entry) use ($config, $nonce) {
+    $devServer = $config->viteDevServerUrl();
     $isDev = false;
-    $socket = @fsockopen('localhost', 5173, $errno, $errstr, 0.1);
+    $socket = @fsockopen($config->viteHost(), $config->vitePort(), $errno, $errstr, 0.1);
 
     if ($socket !== false) {
         fclose($socket);
@@ -105,10 +105,11 @@ $twig->addFunction(new TwigFunction('vite', function (string $entry) use ($nonce
 
     if ($isDev) {
         $escapedEntry = htmlspecialchars($entry, ENT_QUOTES);
+        $escapedDevServer = htmlspecialchars($devServer, ENT_QUOTES);
 
         return <<<HTML
-            <script type="module" nonce="{$nonce}" src="{$devServer}/@vite/client"></script>
-            <script type="module" nonce="{$nonce}" src="{$devServer}/{$escapedEntry}"></script>
+            <script type="module" nonce="{$nonce}" src="{$escapedDevServer}/@vite/client"></script>
+            <script type="module" nonce="{$nonce}" src="{$escapedDevServer}/{$escapedEntry}"></script>
         HTML;
     }
 

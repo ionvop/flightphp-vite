@@ -94,6 +94,24 @@ $app->map('render', function (string $template, array $data = []) use ($app, $tw
 });
 
 $twig->addFunction(new TwigFunction('vite', function (string $entry) use ($nonce) {
+    $devServer = 'http://localhost:5173';
+    $isDev = false;
+    $socket = @fsockopen('localhost', 5173, $errno, $errstr, 0.1);
+
+    if ($socket !== false) {
+        fclose($socket);
+        $isDev = true;
+    }
+
+    if ($isDev) {
+        $escapedEntry = htmlspecialchars($entry, ENT_QUOTES);
+
+        return <<<HTML
+            <script type="module" nonce="{$nonce}" src="{$devServer}/@vite/client"></script>
+            <script type="module" nonce="{$nonce}" src="{$devServer}/{$escapedEntry}"></script>
+        HTML;
+    }
+
     $manifestPath = __DIR__ . '/../../public/build/.vite/manifest.json';
 
     if (!file_exists($manifestPath)) {

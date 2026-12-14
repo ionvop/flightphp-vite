@@ -56,6 +56,10 @@
         "sort-packages": true
     },
     "scripts": {
+        "setup": [
+            "@composer install",
+            "@post-create-project-cmd"
+        ],
         "start": "@php -S localhost:8000 -t public",
         "test": "phpunit",
         "analyse": "phpstan analyse --memory-limit=512M",

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FlightPHP Skeleton{% endblock %}</title>
+    {{ vite('resources/js/app.js') }}
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header class="navbar bg-base-200 border-b border-base-300">
+        <div class="navbar-start">
+            <span class="text-lg font-bold tracking-wide">FlightPHP</span>
+        </div>
+        <nav class="navbar-center hidden sm:flex" aria-label="Main navigation">
+            <ul class="menu menu-horizontal menu-sm">
+                <li><a href="{{ base_url }}">Home</a></li>
+                <li><a href="{{ base_url }}posts">Posts</a></li>
+                <li><a href="{{ base_url }}api/posts">API</a></li>
+            </ul>
+        </nav>
+        <div class="navbar-end">
+            <span class="badge badge-sm badge-outline">starter</span>
+        </div>
+    </header>
+    <main class="mx-auto w-full max-w-3xl px-4 py-8 sm:px-6">
+        {% block body %}{% endblock %}
+    </main>
+</body>
+</html>

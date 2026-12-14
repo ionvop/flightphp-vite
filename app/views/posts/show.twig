@@ -1,0 +1,16 @@
+{% extends 'layout.twig' %}
+
+{% block title %}{{ post.title }} — FlightPHP Skeleton{% endblock %}
+
+{% block body %}
+<div class="card card-border bg-base-100">
+    <div class="card-body">
+        <p class="text-base-content/60 text-sm"><a class="link link-primary" href="{{ base_url }}posts">← All posts</a></p>
+        <h1 class="card-title text-2xl">{{ post.title }}</h1>
+        <p class="whitespace-pre-wrap">{{ post.content }}</p>
+        {% if post.created_at %}
+            <p class="text-base-content/60 text-sm">Created {{ post.created_at }}</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

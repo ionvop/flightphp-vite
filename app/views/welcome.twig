@@ -1,0 +1,31 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Welcome — FlightPHP Skeleton{% endblock %}
+
+{% block body %}
+<div class="space-y-4">
+    <div class="card card-border bg-base-100">
+        <div class="card-body">
+            <h1 class="card-title text-2xl">Welcome to FlightPHP</h1>
+            {% if message %}
+                <p>{{ message }}</p>
+            {% endif %}
+            <p class="text-base-content/60 text-sm">
+                Environment: <kbd class="kbd kbd-sm">{{ env }}</kbd>
+                · Debug: <kbd class="kbd kbd-sm">{{ debug ? 'on' : 'off' }}</kbd>
+            </p>
+        </div>
+    </div>
+    <div class="card card-border bg-base-100">
+        <div class="card-body">
+            <h2 class="card-title">Next steps</h2>
+            <ol class="list-decimal list-inside space-y-2 text-sm">
+                <li>Read <kbd class="kbd kbd-sm">AGENTS.md</kbd> for AI-friendly project rules</li>
+                <li>Run <kbd class="kbd kbd-sm">php runway migrate</kbd> to create the sample posts table</li>
+                <li>Open <a class="link link-primary" href="{{ base_url }}posts">/posts</a> for the ActiveRecord example</li>
+                <li>Add a route in <kbd class="kbd kbd-sm">app/config/routes.php</kbd> and a controller under <kbd class="kbd kbd-sm">App\Controller</kbd></li>
+            </ol>
+        </div>
+    </div>
+</div>
+{% endblock %}

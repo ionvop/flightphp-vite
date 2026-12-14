@@ -1,0 +1,29 @@
+{% extends 'layout.twig' %}
+
+{% block title %}Posts — FlightPHP Skeleton{% endblock %}
+
+{% block body %}
+<div class="card card-border bg-base-100">
+    <div class="card-body">
+        <h1 class="card-title text-2xl">Posts</h1>
+        <p class="text-base-content/60 text-sm">Loaded via ActiveRecord from SimplePdo (run <kbd class="kbd kbd-sm">php runway migrate</kbd> if empty).</p>
+        {% if posts is empty %}
+            <div role="alert" class="alert alert-info">No posts yet.</div>
+        {% else %}
+            <ul class="list">
+                {% for post in posts %}
+                    <li class="list-row">
+                        <div>
+                            <a class="link link-primary font-semibold" href="{{ base_url }}posts/{{ post.id }}">{{ post.title }}</a>
+                            <div class="text-base-content/60 text-sm">
+                                <span class="badge badge-sm badge-ghost">#{{ post.id }}</span>
+                                {% if post.created_at %}· {{ post.created_at }}{% endif %}
+                            </div>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

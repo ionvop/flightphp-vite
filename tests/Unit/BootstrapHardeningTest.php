@@ -18,4 +18,13 @@ class BootstrapHardeningTest extends TestCase
         $this->assertStringContainsString("set('flight.allow_method_override', false)", $bootstrap);
         $this->assertStringContainsString("set('flight.views.restrict_to_path', true)", $bootstrap);
     }
+
+    public function testServicesViteHelperUsesConfiguredDevServer(): void
+    {
+        $services = file_get_contents(dirname(__DIR__, 2) . '/app/config/services.php');
+        $this->assertNotFalse($services);
+        $this->assertStringContainsString('$config->viteDevServerUrl()', $services);
+        $this->assertStringContainsString('$config->viteHost(), $config->vitePort()', $services);
+        $this->assertStringNotContainsString('http://localhost:5173', $services);
+    }
 }

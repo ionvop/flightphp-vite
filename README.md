@@ -36,40 +36,34 @@ Flight’s **framework APIs** live in the docs and in `vendor/flightphp/core`. T
 
 ## Create a project
 
+Clone this repository, then run the setup command:
+
 ```bash
-composer create-project flightphp/skeleton cool-project-name
+git clone https://github.com/ionvop/flightphp-vite.git cool-project-name
 cd cool-project-name
+composer setup
 ```
 
-That step copies `config_sample.php` → `config.php`, `.env.example` → `.env` (when present), creates cache/log dirs, and writes `.runway-config.json` if needed.
+`composer setup` is the intended setup path for this Vite-enabled skeleton. It installs PHP dependencies, copies `config_sample.php` → `config.php`, copies `.env.example` → `.env` (when present), creates cache/log dirs, writes `.runway-config.json` if needed, applies migrations, installs npm dependencies, and builds the frontend assets.
 
-To use this Vite-enabled variant, install and build the frontend assets:
-
-```bash
-npm install
-npm run build
-```
-
-`composer setup` already runs Composer install, config scaffolding, migrations, `npm install`, and `npm run build`.
+Use this clone-and-setup flow when you want this Vite/Tailwind/daisyUI variant. `composer create-project flightphp/skeleton` creates the upstream skeleton instead; it does not include this repository's frontend workflow.
 
 ---
 
 ## Quick start
 
 ```bash
-# Optional: edit .env or app/config/config.php
-npm install
-npm run build
+git clone https://github.com/ionvop/flightphp-vite.git cool-project-name
+cd cool-project-name
+# Optional: edit .env or app/config/config.php before setup
+composer setup
 composer start
 # → http://localhost:8000
-
-# Sample data (posts table + ActiveRecord example)
-php runway migrate
 # → http://localhost:8000/posts
 # → http://localhost:8000/api/posts
 ```
 
-The build step is required because `public/build/` is generated and gitignored. Twig reads `public/build/.vite/manifest.json` to include the built CSS and JavaScript.
+`composer setup` applies migrations and builds `public/build/`, so the sample posts and frontend assets are ready when the server starts. The build step is required because `public/build/` is generated and gitignored; Twig reads `public/build/.vite/manifest.json` to include the built CSS and JavaScript.
 
 ---
 
@@ -171,6 +165,7 @@ Full env→config map: **`AGENTS.md`**.
 
 | Command | Purpose |
 |---------|---------|
+| `composer setup` | Install PHP/npm dependencies, scaffold config, migrate, and build assets |
 | `composer start` | PHP built-in server on port 8000 |
 | `composer test` | PHPUnit |
 | `composer analyse` | PHPStan level 8 |
@@ -192,12 +187,14 @@ Vite handles frontend assets; **Twig remains the main template engine**. This is
 
 ### Install and build
 
+`composer setup` runs these frontend steps for you on a fresh clone. Run them again when you need to reinstall dependencies or rebuild assets:
+
 ```bash
 npm install
 npm run build
 ```
 
-`npm install` installs Vite, Tailwind CSS, `@tailwindcss/vite`, and daisyUI from `package.json`. `npm run build` runs `vite build`, which writes hashed assets and a manifest to `public/build/`. Both `node_modules/` and `public/build/` are gitignored, so run the build after cloning, installing, or deploying.
+`npm install` installs Vite, Tailwind CSS, `@tailwindcss/vite`, and daisyUI from `package.json`. `npm run build` runs `vite build`, which writes hashed assets and a manifest to `public/build/`. Both `node_modules/` and `public/build/` are gitignored, so rebuild after cloning, changing dependencies, or deploying.
 
 ### Development server
 
@@ -301,6 +298,8 @@ Hand-written and AI-generated code should look the same: one controller style, o
 ---
 
 ## First customization checklist
+
+Before you start, clone this repo and run `composer setup` once. Then:
 
 1. Add a route in `app/config/routes.php`
 2. Add `app/Controller/YourController.php` (constructor injection)

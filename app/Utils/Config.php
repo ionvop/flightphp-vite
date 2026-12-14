@@ -13,6 +13,9 @@ namespace App\Utils;
  */
 final class Config
 {
+    private const DEFAULT_VITE_HOST = 'localhost';
+    private const DEFAULT_VITE_PORT = 5173;
+
     /** @var array<string,mixed> */
     private $data;
 
@@ -105,6 +108,35 @@ final class Config
         }
 
         return rtrim($url, '/') . '/';
+    }
+
+    public function viteHost(): string
+    {
+        $host = trim((string) $this->get('vite.host', self::DEFAULT_VITE_HOST));
+
+        return $host !== '' ? $host : self::DEFAULT_VITE_HOST;
+    }
+
+    public function vitePort(): int
+    {
+        $port = $this->get('vite.port', self::DEFAULT_VITE_PORT);
+
+        if (is_int($port)) {
+            return $port > 0 && $port <= 65535 ? $port : self::DEFAULT_VITE_PORT;
+        }
+
+        if (is_string($port) && ctype_digit($port)) {
+            $numeric = (int) $port;
+
+            return $numeric > 0 && $numeric <= 65535 ? $numeric : self::DEFAULT_VITE_PORT;
+        }
+
+        return self::DEFAULT_VITE_PORT;
+    }
+
+    public function viteDevServerUrl(): string
+    {
+        return 'http://' . $this->viteHost() . ':' . $this->vitePort();
     }
 
     /**

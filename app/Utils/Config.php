@@ -96,6 +96,11 @@ final class Config
         return (string) $this->get('app.env', 'production');
     }
 
+    public function isDevelopment(): bool
+    {
+        return $this->env() === 'development';
+    }
+
     /**
      * Application base URL with a trailing slash so templates can
      * safely join paths: {{ base_url }}posts → /myapp/posts

@@ -94,16 +94,20 @@ $app->map('render', function (string $template, array $data = []) use ($app, $tw
 });
 
 $twig->addFunction(new TwigFunction('vite', function (string $entry) use ($config, $nonce) {
-    $devServer = $config->viteDevServerUrl();
     $isDev = false;
-    $socket = @fsockopen($config->viteHost(), $config->vitePort(), $errno, $errstr, 0.1);
 
-    if ($socket !== false) {
-        fclose($socket);
-        $isDev = true;
+    // Only probe/use the Vite dev server when APP_ENV=development.
+    if ($config->isDevelopment()) {
+        $socket = @fsockopen($config->viteHost(), $config->vitePort(), $errno, $errstr, 0.1);
+
+        if ($socket !== false) {
+            fclose($socket);
+            $isDev = true;
+        }
     }
 
     if ($isDev) {
+        $devServer = $config->viteDevServerUrl();
         $escapedEntry = htmlspecialchars($entry, ENT_QUOTES);
         $escapedDevServer = htmlspecialchars($devServer, ENT_QUOTES);
 

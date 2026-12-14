@@ -96,7 +96,6 @@ $app->map('render', function (string $template, array $data = []) use ($app, $tw
 $twig->addFunction(new TwigFunction('vite', function (string $entry) use ($config, $nonce) {
     $isDev = false;
 
-    // Only probe/use the Vite dev server when APP_ENV=development.
     if ($config->isDevelopment()) {
         $socket = @fsockopen($config->viteHost(), $config->vitePort(), $errno, $errstr, 0.1);
 
